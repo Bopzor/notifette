@@ -1,0 +1,31 @@
+{
+	"name": "notifette",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"start": "nodemon --watch src/server --exec node --experimental-strip-types src/server/index.ts",
+		"build:server": "tsc -p tsconfig.server.json",
+		"build:client": "vite build",
+		"build": "pnpm build:server && pnpm build:client"
+	},
+	"author": "bopzor",
+	"license": "ISC",
+	"packageManager": "pnpm@10.15.1",
+	"devDependencies": {
+		"@biomejs/biome": "2.2.7",
+		"@types/express": "^5.0.3",
+		"@types/node": "^24.9.1",
+		"@types/web-push": "^3.6.4",
+		"nodemon": "^3.1.10",
+		"typescript": "^5.9.3",
+		"vite": "^7.1.12"
+	},
+	"dependencies": {
+		"dotenv": "^17.2.3",
+		"express": "^5.1.0",
+		"idb-keyval": "^6.2.2",
+		"web-push": "^3.6.7"
+	}
+}
