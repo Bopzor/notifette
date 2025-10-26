@@ -1,8 +1,0 @@
-{
-	"include": ["./src/server"],
-	"extends": "./tsconfig.json",
-	"compilerOptions": {
-		"outDir": "dist/server",
-		"types": ["node"]
-	}
-}

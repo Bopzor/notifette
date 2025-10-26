@@ -1,0 +1,26 @@
+{
+  "name": "@notifette/server",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "nodemon --watch src/server --exec node --experimental-strip-types src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/index.js"
+  },
+  "author": "bopzor",
+  "packageManager": "pnpm@10.15.1",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.7",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.9.1",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.25.11",
+    "nodemon": "^3.1.10",
+    "typescript": "^5.9.3"
+  }
+}

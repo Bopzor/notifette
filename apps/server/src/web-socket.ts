@@ -1,14 +1,13 @@
-import { WebSocket } from "node:http";
-import { WebPushError } from "web-push";
+import WebSocket from "ws";
 
+import { sendNotification } from "./push-notification.js";
 import {
   getSubscriptions,
   setSubscriptions,
 } from "./subscriptions-repository.js";
-import type { WebPushNotification } from "./web-push.js";
 
-export function initWebSocket(webPush: WebPushNotification) {
-  const socket = new WebSocket(`ws://${process.env.DEVICE_URL}`);
+export function initWebSocket() {
+  const socket = new WebSocket(process.env.WS_DEVICE_URL ?? "");
 
   socket.addEventListener("open", () => {
     console.log("WebSocket connection established!");
@@ -17,7 +16,7 @@ export function initWebSocket(webPush: WebPushNotification) {
   socket.addEventListener("message", async (event) => {
     console.log("WebSocket message received!");
 
-    const data = JSON.parse(event.data);
+    const data = JSON.parse(event.data as string);
 
     console.log({ data });
 
@@ -46,12 +45,15 @@ export function initWebSocket(webPush: WebPushNotification) {
 
       for (const subscription of Object.values(subscriptions)) {
         try {
-          await webPush.send(subscription, title, body);
+          await sendNotification(subscription, title, body);
         } catch (error) {
           console.error(error);
 
-          if (error instanceof WebPushError && error.statusCode === 410) {
-            delete subscriptions[subscription.endpoint];
+          if (
+            error instanceof Error &&
+            error.message === "DeviceNotRegistered"
+          ) {
+            delete subscriptions[subscription];
           }
         }
       }
